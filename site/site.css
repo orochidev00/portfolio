@@ -734,12 +734,12 @@ footer .wrap { font-size:14px }
 #work { position:relative }
 #work::before { content:""; position:absolute; inset:0 0 auto; height:350px; pointer-events:none; background:url(img/seigaiha.svg) center top/42px auto; mask-image:radial-gradient(ellipse at center top,black,transparent 72%); opacity:.09 }
 .work-head { position:relative }
-.chapters { display:grid; grid-template-columns:repeat(4,1fr); background:linear-gradient(#20141588,#110f0f88); border-bottom:1px solid #d4b67e4a }
-.chapters button { display:flex; position:relative; align-items:center; justify-content:center; gap:clamp(12px,1.35vw,22px); padding:20px 8px; text-align:left; font:600 clamp(14px,1.2vw,18px)/1.35 var(--body); transition:background .25s,color .25s }
+.chapters { display:grid; grid-template-columns:1fr .87fr 1.1fr 1.34fr 1.07fr; background:linear-gradient(#20141588,#110f0f88); border-bottom:1px solid #d4b67e4a }
+.chapters button { display:flex; position:relative; align-items:center; justify-content:center; gap:clamp(9px,1vw,16px); padding:20px 8px; text-align:left; font:600 clamp(13px,1.08vw,17px)/1.35 var(--body); transition:background .25s,color .25s }
 .chapters button::after { content:""; position:absolute; inset:25% 0 25% auto; width:1px; background:#ebc99336 }
 .chapters button:last-child::after { display:none }
 .chapters button:is(:hover,:focus-visible) { color:var(--gold-2); background:#e9553212 }
-.chapters img { width:clamp(65px,6.4vw,98px); height:auto; border-radius:3px; box-shadow:0 0 0 1px #fff2 }
+.chapters img { width:clamp(55px,5.45vw,87px); height:auto; border-radius:3px; box-shadow:0 0 0 1px #fff2 }
 .chapters small { font:12px var(--mono); color:var(--gold-2); display:flex; align-items:center; gap:5px; margin-bottom:5px }
 .chapters svg { width:12px; height:12px; color:var(--hot) }
 .quality { background:#211918; color:var(--gold-2); border:1px solid #dbaf8159; border-radius:5px; padding:8px; margin-left:auto; font:13px var(--body); cursor:pointer; min-height:40px }
@@ -764,8 +764,9 @@ footer .wrap { font-size:14px }
   .chapters { grid-template-columns:1fr 1fr }
   .chapters button { padding:12px 15px; justify-content:flex-start; gap:15px; font-size:15px }
   .chapters img { width:74px }
-  .chapters button:nth-child(2)::after { display:none }
-  .chapters button:nth-child(-n+2) { border-bottom:1px solid #efd5a61f }
+  .chapters button:nth-child(even)::after { display:none }
+  .chapters button:not(:last-child) { border-bottom:1px solid #efd5a61f }
+  .chapters button:last-child { grid-column:1/-1; justify-content:center }
 }
 @media (max-width:710px) {
   .reel { display:none }
@@ -804,7 +805,7 @@ footer .wrap { font-size:14px }
   .counter { font-size:9px }
 }
 /* Player chapter navigation */
-.scene-nav { position:relative; padding:4px 22px 0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px }
+.scene-nav { position:relative; padding:4px 22px 0; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px }
 .player .scene-nav button {
   display:flex; align-items:center; gap:10px; justify-content:center; padding:0 6px;
   border:0; border-top:2px solid #463129; border-radius:0; width:100%; height:46px;
@@ -814,16 +815,13 @@ footer .wrap { font-size:14px }
 .player .scene-nav button[aria-current="true"] { border-color:var(--hot); color:var(--ink); background:linear-gradient(#b3242429,transparent) }
 .player .scene-nav button:is(:hover,:focus-visible) { background:#351818 }
 .player:has(.scene-nav:not([hidden])) video { max-height:calc(96dvh - 350px) }
-@media (max-width:830px) {
+@media (max-width:1150px) {
   .scene-nav { padding-inline:12px }
   .player .scene-nav button { font-size:12px; flex-direction:column; gap:2px; padding:4px 1px; height:auto; min-height:48px }
 }
-.scene-nav button span:last-child { display:none }
-@media (max-width:590px) {
-  .scene-nav { padding-inline:6px; gap:2px }
-  .scene-nav button span:first-of-type { display:none }
-  .scene-nav button span:last-child { display:block }
-  .player .scene-nav button { font-size:clamp(10px,2.86vw,12px); letter-spacing:-.02em }
+@media (max-width:710px) {
+  .scene-nav { grid-template-columns:repeat(3,minmax(0,1fr)); padding-inline:6px; gap:2px }
+  .player .scene-nav button { font-size:clamp(11px,2.86vw,12px); letter-spacing:-.02em; text-wrap:balance; line-height:1.2 }
   .scene-nav small { font-size:10px }
 }
 @media (min-width:711px) and (max-width:1100px) {

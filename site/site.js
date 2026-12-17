@@ -149,7 +149,8 @@
   document.addEventListener("visibilitychange", () => { if (document.hidden) stopPreview(); });
   const chapters = [
     [44, 60, "Murciélago"], [114, 125, "Bankai"],
-    [159, 170, "Segunda Etapa"], [249, 251, "Final clash"]
+    [159, 170, "Segunda Etapa"], [193, 194, "Lanza del Relámpago"],
+    [249, 251, "Last Kenpachi"]
   ];
   function chapterStrip(main) {
     const strip = document.createElement("div");
@@ -219,7 +220,6 @@
 
   const scenes = $(".scene-nav", box);
   const sceneList = [[0, null, "Opening"], ...chapters];
-  const compactNames = ["Opening", "Release", "Bankai", "Segunda", "Finale"];
   let currentScene = -1;
   function markScene(seconds) {
     const activeScene = sceneList.reduce((last, [start], i) => start <= seconds ? i : last, 0);
@@ -228,11 +228,11 @@
     [...scenes.children].forEach((button, i) => button.setAttribute("aria-current", String(i === activeScene)));
 
   }
-  sceneList.forEach(([seconds, , title], i) => {
+  sceneList.forEach(([seconds, , title]) => {
     const button = document.createElement("button");
     const stamp = Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
     button.setAttribute("aria-label", title + " at " + stamp);
-    button.innerHTML = `<small>${stamp}</small><span>${title}</span><span>${compactNames[i]}</span>`;
+    button.innerHTML = `<small>${stamp}</small><span>${title}</span>`;
     button.onclick = () => {
       player.currentTime = seconds;
       player.play().catch(() => {});
