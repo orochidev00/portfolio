@@ -16,4 +16,4 @@ My **[portfolio](https://orochidev00.github.io/portfolio/)** includes 14 playabl
 - **Discord:** `@oroch1n`
 - **Roblox Talent Hub:** [orochixz00](https://create.roblox.com/talent/creators/291349970)
 - **X:** [@OrochiDev007](https://x.com/OrochiDev007)
-- **Payment:** USD via Wise or PayPal, Robux by arrangement
+- **Payment:** USD via ACH, SWIFT or PayPal, Robux by arrangement
