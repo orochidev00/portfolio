@@ -88,7 +88,7 @@
     if (tier === "main-project") {
       card.innerHTML = `
         <span class="still">
-          <img src="site/img/clash.webp" alt="" width="2080" height="810">
+          <img src="site/img/clash.webp" alt="" width="2240" height="872">
         </span>
         <span class="project-copy">
           <span class="project-label">Featured project</span>

@@ -251,7 +251,7 @@ footer a:hover { color:white }
 .hero { margin-top:calc(-1 * var(--nav)); position:relative; isolation:isolate; overflow:hidden; background:#080608 }
 .art { position:absolute; inset:24px 0 0; z-index:-2 }
 .art img { object-fit:cover; width:100%; height:100%; object-position:66% 28%; mask-image:linear-gradient(transparent,#000 10%) }
-.art::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#06040668,transparent 65%),linear-gradient(0deg,var(--bg) 0%,#09070880 8%,transparent 23%,transparent 76%,#07060655) }
+.art::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#080608eb,#080507c9 32%,#09050766 48%,transparent 64%),linear-gradient(0deg,var(--bg) 0%,#09070888 10%,transparent 32%,transparent 75%,#07060699) }
 .hero::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 44% 53% at 19% 56%,#060505a1 6%,transparent 91%); pointer-events:none }
 .hero .wrap { display:flex; align-items:center; min-height:clamp(635px,48.5vw,840px); padding:calc(var(--nav) + 68px) 0 80px }
 .intro { width:47%; max-width:595px }
@@ -305,7 +305,7 @@ h2 { gap:18px }
 .main-project { border-radius:5px; border-color:#ceb18a63; min-height:clamp(317px,31vw,490px); padding:clamp(34px,4.5vw,72px); box-shadow:0 16px 56px #0004; transition:border-color .3s }
 .main-project::after,.highlight::after { content:""; position:absolute; inset:9px; pointer-events:none; background:linear-gradient(var(--gold-2),var(--gold-2)) top left/25px 1px,linear-gradient(var(--gold-2),var(--gold-2)) top left/1px 25px,linear-gradient(var(--gold-2),var(--gold-2)) bottom right/25px 1px,linear-gradient(var(--gold-2),var(--gold-2)) bottom right/1px 25px; background-repeat:no-repeat; opacity:.75; transition:inset .3s,opacity .3s }
 .main-project:hover { border-color:#eed094b0 }
-.main-project .still::after { background:linear-gradient(90deg,#070605eb,#0a0505c9 19%,transparent 49%),linear-gradient(0deg,#06030370,transparent 38%) }
+.main-project .still::after { background:linear-gradient(90deg,#070605ef,#0a0505d9 27%,transparent 52%),linear-gradient(0deg,#06030370,transparent 38%) }
 .main-project .still img { object-position:67% 45% }
 .main-project .still video { object-position:56% 24%; transition:opacity .4s ease }
 .project-copy strong { font-size:clamp(42px,4.3vw,70px); text-shadow:0 3px 9px #000 }
@@ -581,7 +581,7 @@ footer .wrap { font-size:14px }
   .art img { object-position:67% center }
   .hero .wrap { min-height:555px; padding:122px 0 65px }
   .intro { width:53% }
-  .hero::before { background:linear-gradient(90deg,#080607bc 0%,#080607a1 39%,transparent 68%) }
+  .hero::before { background:linear-gradient(90deg,#080607bc 0%,#080607b8 43%,transparent 68%) }
   .lead { font-size:17px; max-width:22em }
   .kicker { font-size:10px; letter-spacing:.13em; gap:9px }
   .hero .actions .btn { padding:0 15px; gap:10px; font-size:15px; min-height:50px }
@@ -613,7 +613,7 @@ footer .wrap { font-size:14px }
   .hero { margin-top:0 }
   .hero .wrap { padding:clamp(229px,65vw,381px) 0 52px }
   .art { inset:0 0 auto; height:clamp(310px,87vw,516px) }
-  .art img { object-position:94% 32%; mask-image:none }
+  .art img { object-position:91% 32%; mask-image:none }
   .hero::before { display:none }
   .art::after { background:linear-gradient(0deg,var(--bg) 0%,#090708cf 17%,transparent 49%) }
   .hero { background:var(--bg) }
