@@ -64,40 +64,82 @@
     stopPreview();
     const video = document.createElement("video");
     video.muted = video.loop = video.playsInline = true;
-    video.src = path(clip.id) + "-preview.mp4";
+    const wide = card.classList.contains("main-project");
+    video.src = path(clip.id) + (wide ? "-wide-preview.mp4" : "-preview.mp4");
     $(".still", card).append(video);
     preview = video;
     video.onplaying = () => video.classList.add("playing");
     video.play().catch(() => { if (video === preview) stopPreview(); });
   };
 
-  for (const [i, clip] of clips.entries()) {
+  function makeCard(clip, tier = "") {
     const card = document.createElement("button");
     card.className = "item";
-    card.dataset.category = clip.category;
+    if (tier) card.classList.add(tier);
     card.setAttribute("aria-label", "Play " + clip.title + ", " + clip.time);
-    card.innerHTML = `
+    if (tier === "main-project") {
+      card.innerHTML = `
+        <span class="still">
+          <img src="${path(clip.id)}-wide.webp" alt="" width="2080" height="810">
+        </span>
+        <span class="project-copy">
+          <span class="project-label">Featured project</span>
+          <strong>${clip.title}</strong>
+          <span class="matchup">Minazuki vs. Ulquiorra Cifer</span>
+          <span class="project-actions">
+            <span class="btn"><svg><use href="#play"/></svg>Watch full fight</span>
+            <span class="runtime">${clip.time}</span>
+          </span>
+        </span>`;
+    } else {
+      card.innerHTML = `
       <span class="still">
-        <img loading="${i < 3 ? "eager" : "lazy"}" src="${path(clip.id)}.webp" alt="" width="960" height="540">
+        <img loading="lazy" src="${path(clip.id)}.webp" alt="" width="960" height="540">
         <span class="play"><svg><use href="#play"/></svg></span>
         <span class="duration">${clip.time}</span>
       </span>
-      <span class="caption"><strong>${clip.title}</strong><small>${clip.category}</small></span>`;
+      <span class="caption"><strong>${clip.title}</strong><small>${clip.category}</small></span>
+      ${tier === "highlight" ? `<span class="clip-info">${clip.description}</span>` : ""}`;
+    }
     card.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") peek(card, clip); });
     card.addEventListener("pointerleave", stopPreview);
     card.addEventListener("click", () => openClip(clip, active));
-    gallery.append(card);
+    return card;
   }
+
+  function showGallery(list) {
+    stopPreview();
+    active = list;
+    gallery.replaceChildren();
+    if (list !== clips) {
+      gallery.className = "grid";
+      gallery.append(...list.map(clip => makeCard(clip)));
+      return;
+    }
+    gallery.className = "showcase";
+    const [main, blades, bankai, ...others] = clips;
+    gallery.append(makeCard(main, "main-project"));
+    for (const [title, items, tier] of [
+      ["Highlights", [blades, bankai], "highlight"],
+      ["More demos", others, ""]
+    ]) {
+      const heading = document.createElement("h3");
+      heading.textContent = title;
+      const group = document.createElement("div");
+      group.className = tier ? "grid highlights" : "grid";
+      group.append(...items.map(clip => makeCard(clip, tier)));
+      gallery.append(heading, group);
+    }
+  }
+  showGallery(clips);
   for (const name of ["All", "Combat", "Skills", "Cinematics", "AI"]) {
     const button = document.createElement("button");
-    const subset = clips.filter(c => name === "All" || c.category === name);
+    const subset = name === "All" ? clips : clips.filter(c => c.category === name);
     button.innerHTML = name + " <sup>" + subset.length + "</sup>";
     button.setAttribute("aria-pressed", String(name === "All"));
     button.addEventListener("click", () => {
-      stopPreview();
-      active = subset;
+      showGallery(subset);
       for (const b of filters.children) b.setAttribute("aria-pressed", String(b === button));
-      for (const card of gallery.children) card.hidden = name !== "All" && card.dataset.category !== name;
     });
     filters.append(button);
   }
