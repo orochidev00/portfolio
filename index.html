@@ -22,10 +22,29 @@
 <link rel="apple-touch-icon" href="site/img/apple-touch-icon.png">
 <meta name="theme-color" content="#0b0b0e">
 <link rel="stylesheet" href="site/fonts.css">
+<link rel="preload" as="image" href="site/img/shrine.webp">
 <link rel="stylesheet" href="site/site.css">
 </head>
 <body id="top">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="bloom" viewBox="-24 -24 48 48">
+    <g fill="currentColor" stroke="none">
+      <path id="petal" d="M0-4C-4-6-11-16-4-22L0-19 4-22C11-16 4-6 0-4Z"/>
+      <use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/>
+      <use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+      <circle r="2.4"/>
+    </g>
+  </symbol>
+  <symbol id="i-all" viewBox="0 0 24 24"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></symbol>
+  <symbol id="i-combat" viewBox="0 0 24 24"><path d="M4 20 8 16M4 14 10 20M6 18 2.5 21.5M14 20 20 14M17 17 21 21M9 15 21 3 17 4 12 9M14 15 17 18M10 12 3 5V3L6 4 20 18" /></symbol>
+  <symbol id="i-skills" viewBox="0 0 24 24"><path d="M14 2 4 14H11L10 22 20 10H13Z"/></symbol>
+  <symbol id="i-cinematics" viewBox="0 0 24 24"><path d="M3 10 2 6 20 2 21 6 3 10V21H21V10ZM6 5 9 8M13 4 16 7"/></symbol>
+  <symbol id="i-ai" viewBox="0 0 24 24"><path d="M12 7V3M10 3H14M2 12V16M22 12V16M9 12V14M15 12V14M10 17H14"/><rect x="5" y="7" width="14" height="13" rx="3"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="M4 12 9 17 20 6"/></symbol>
+  <symbol id="terminal" viewBox="0 0 24 24"><path d="M5 5 12 12 5 19M12 19H20"/></symbol>
+  <symbol id="game" viewBox="0 0 24 24"><path d="M5 7Q7 5 10 7H14Q18 5 19 7C21 10 23 18 20 19Q18 20 15 16H9Q6 20 4 19C1 18 3 10 5 7ZM6 11H10M8 9V13M15 12H15.1M17 10H17.1"/></symbol>
+  <symbol id="leaf" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" d="m19 27-11 5 3-6-8-4 6-1-7-11 12 6-1-6 4 4 3-14 4 14 4-4-1 7 12-8-6 12 6 1-10 4 3 5-11-4 3 10-2 1z"/></symbol>
   <symbol id="crest" viewBox="0 0 48 48">
     <g fill="currentColor" stroke="none">
       <path d="M1 5Q24 12 47 5L44 12Q24 17 4 12ZM5 17H43V21H5Z"/>
@@ -45,6 +64,7 @@
 </svg>
 <a class="skip" href="#work">Skip to work</a>
 <header class="nav">
+  <div class="scroll-meter" aria-hidden="true"></div>
   <div class="wrap">
     <a class="logo" href="#top"><svg><use href="#crest"/></svg>Orochi</a>
     <nav id="sections" aria-label="Sections">
@@ -61,23 +81,24 @@
 </header>
 <main>
   <section class="hero" aria-labelledby="name">
-    <div class="art"><img fetchpriority="high" src="site/img/hero.webp" alt="Orochi beneath a crimson moon at a forest shrine"></div>
+    <div class="art"><img fetchpriority="high" src="site/img/shrine.webp" alt="Orochi beneath a crimson moon at a forest shrine"></div>
     <div class="wrap">
       <div class="intro">
-        <p class="kicker">Roblox scripter</p>
+        <p class="kicker">Roblox scripter <i></i> Luau developer</p>
         <h1 id="name"><img fetchpriority="high" src="site/img/orochi.webp" alt="Orochi"><span class="seal" lang="ja" aria-hidden="true">大蛇</span></h1>
-        <p class="lead">I build combat systems, enemy AI and cinematic skills for Roblox games. Six years of scripting in Luau.</p>
+        <p class="lead">I’ve spent six years building combat systems, enemy AI and cinematic skills for Roblox games.</p>
         <div class="actions">
           <a class="btn" href="#work">View work <svg><use href="#down"/></svg></a>
           <button class="btn ghost" data-copy="oroch1n" aria-label="Copy Discord username oroch1n"><svg><use href="#discord"/></svg> @oroch1n <svg class="copy"><use href="#copy"/></svg></button>
         </div>
-        <div class="availability"><span class="status">Open for commissions</span><i></i>São Paulo, BR <time data-clock></time></div>
+        <div class="availability"><span class="status">Open for commissions</span><i></i><svg aria-hidden="true"><use href="#pin"/></svg>São Paulo, BR <time data-clock></time></div>
       </div>
     </div>
   </section>
+  <div class="chapter-break" aria-hidden="true"><i></i><svg><use href="#bloom"/></svg><i></i></div>
   <section class="section wrap" id="work" aria-labelledby="work-title">
     <div class="work-head">
-      <h2 id="work-title">Work</h2>
+      <h2 id="work-title"><span class="mark" lang="ja" aria-hidden="true">作品</span>Work</h2>
       <div class="filters" role="group" aria-label="Filter work"></div>
     </div>
     <div id="gallery"></div>
@@ -87,7 +108,7 @@
   <section class="section source" id="source">
     <img class="section-art" src="site/media/work8.webp" alt="" loading="lazy">
     <div class="wrap">
-      <h2>Source code</h2>
+      <h2><span class="mark" lang="ja" aria-hidden="true">源</span>Source code</h2>
       <article class="proj" id="src-elthor">
         <header class="proj-head"><h3>El Thor</h3><span class="proj-meta" data-stats></span>
           <button class="watch" data-watch="work2"><svg><use href="#play"/></svg>Watch demo</button>
@@ -107,7 +128,7 @@
   <section class="section" id="reviews">
     <img class="section-art" src="site/media/work7.webp" alt="" loading="lazy">
     <div class="wrap">
-    <h2>Reviews</h2>
+    <h2><span class="mark" lang="ja" aria-hidden="true">評</span>Reviews</h2>
     <div class="reviews-grid">
       <div class="score"><b>5.0</b><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>14 client reviews</p></div></div>
       <ul class="quotes">
@@ -123,24 +144,24 @@
     <div class="banner">
       <img src="site/img/minazuki.webp" srcset="site/img/minazuki-small.webp 1536w, site/img/minazuki.webp 3840w" sizes="(max-width: 680px) 150vw, 100vw" loading="lazy" alt="Minazuki, a curved red blade dripping in a field of blood">
       <div class="wrap">
-        <h2>Pricing</h2>
-        <p>Scripting rates in USD and Robux. Animation and VFX assets can be quoted separately or bundled with your project.</p>
+        <h2><span class="mark" lang="ja" aria-hidden="true">価</span>Pricing</h2>
+        <p>Prices cover scripting in USD or Robux. Ask for a separate quote for animations and VFX, or include them in your project.</p>
       </div>
     </div>
     <div class="wrap rates">
-      <div class="price-group"><span class="label">Systems</span>
-<div class="price-row"><h3>Simple</h3><p>Small mechanics, done in one script.<i>Currency, leaderboard, basic shop</i></p><span class="usd">$20 – $100</span><span class="rbx">5k – 25k R$</span></div>
-<div class="price-row"><h3>Medium</h3><p>Multi-part systems with UI and networking.<i>Quest system, mid-size combat</i></p><span class="usd">$100 – $250</span><span class="rbx">25k – 65k R$</span></div>
-<div class="price-row"><h3>Complex</h3><p>Systems with custom behavior and balancing.<i>Pet system, advanced combat, AI</i></p><span class="usd">$250 – $750</span><span class="rbx">65k – 190k R$</span></div>
+      <div class="price-group"><h3 class="rate-label"><svg><use href="#terminal"/></svg>Systems</h3>
+<div class="price-row"><h4>Simple</h4><p>Small mechanics, done in one script.<i>Currency, leaderboard, basic shop</i></p><span class="usd">$20 – $100</span><span class="rbx">5k – 25k R$</span></div>
+<div class="price-row"><h4>Medium</h4><p>Multi-part systems with UI and networking.<i>Quest system, mid-size combat</i></p><span class="usd">$100 – $250</span><span class="rbx">25k – 65k R$</span></div>
+<div class="price-row"><h4>Complex</h4><p>Systems with custom behavior and balancing.<i>Pet system, advanced combat, AI</i></p><span class="usd">$250 – $750</span><span class="rbx">65k – 190k R$</span></div>
 </div>
-<div class="price-group"><span class="label">Full games</span>
-<div class="price-row"><h3>Simple</h3><p>One tight core loop.<i>Obby, tycoon, simulator MVP</i></p><span class="usd">$750+</span><span class="rbx">190k+ R$</span></div>
-<div class="price-row"><h3>Medium</h3><p>Several systems, progression and monetization.<i>Sim with pets &amp; rebirths, PvP arena</i></p><span class="usd">$1,250+</span><span class="rbx">315k+ R$</span></div>
-<div class="price-row"><h3>Complex</h3><p>Big scope, with updates after launch.<i>Action RPG, anime fighter, horror</i></p><span class="usd">$1,800+</span><span class="rbx">450k+ R$</span></div>
+<div class="price-group"><h3 class="rate-label"><svg><use href="#game"/></svg>Full games</h3>
+<div class="price-row"><h4>Simple</h4><p>One tight core loop.<i>Obby, tycoon, simulator MVP</i></p><span class="usd">$750+</span><span class="rbx">190k+ R$</span></div>
+<div class="price-row"><h4>Medium</h4><p>Several systems, progression and monetization.<i>Sim with pets &amp; rebirths, PvP arena</i></p><span class="usd">$1,250+</span><span class="rbx">315k+ R$</span></div>
+<div class="price-row"><h4>Complex</h4><p>Big scope, with updates after launch.<i>Action RPG, anime fighter, horror</i></p><span class="usd">$1,800+</span><span class="rbx">450k+ R$</span></div>
 </div>
 <div class="price-notes">
-<p>I prefer Wise and also accept PayPal. Robux payments start at 5,000 R$ and depend on the project.</p>
-<p><strong>Not sure where you fit?</strong> Tell me what you need and I'll point you to the right tier. Quotes are always free.</p>
+<p><strong>Payment</strong> I prefer Wise and also accept PayPal. Robux payments start at 5,000 R$ and depend on the project.</p>
+<p><strong>Need a quote?</strong> Tell me what you need and I'll point you to the right tier. Quotes are always free.</p>
 </div>
     </div>
   </section>
@@ -148,7 +169,7 @@
     <div class="wrap">
       <div>
         <span class="status">Open for commissions</span>
-        <h2>Let’s work together.</h2>
+        <h2>Let’s work <em>together.</em></h2>
         <p>Send your idea, budget and deadline on Discord. I’ll reply with a quote and timeline the same day.</p>
         <div class="actions">
           <button class="btn" data-copy="oroch1n"><svg><use href="#discord"/></svg> Copy @oroch1n <svg class="copy"><use href="#copy"/></svg></button>
@@ -161,7 +182,8 @@
   </section>
 </main>
 <footer><div class="wrap">
-  <span>© 2026 Orochi</span>
+  <a class="logo" href="#top"><svg><use href="#crest"/></svg>Orochi</a>
+  <span>© 2026</span>
   <a href="https://x.com/OrochiDev007" target="_blank" rel="noreferrer">X / Twitter <svg><use href="#arrow"/></svg></a>
   <a href="#top">Back to top <svg class="up"><use href="#down"/></svg></a>
 </div></footer>
@@ -178,6 +200,7 @@
       <span class="description"></span>
       <button class="next" aria-label="Next video"><svg><use href="#next"/></svg></button>
     </div>
+    <div class="playlist" aria-label="Video playlist" role="group"></div>
   </div>
 </dialog>
 <audio id="lofi" src="site/audio/ambient.mp3" loop preload="none"></audio>

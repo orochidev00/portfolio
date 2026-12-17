@@ -11,10 +11,18 @@
     toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1600);
   };
 
-  // A few embers drift across the shrine, outside the text column.
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  if (motion.matches) {
     const art = $(".art");
-    for (let i = 0; i < 22; i++) {
+    for (let i = 0; i < 8; i++) {
+      const leaf = document.createElement("span");
+      leaf.className = "maple";
+      leaf.setAttribute("aria-hidden", "true");
+      leaf.innerHTML = '<svg><use href="#leaf"/></svg>';
+      leaf.style.cssText = `left:${(i*41+8)%95}%;--speed:${12+i%5*2}s;--start:${-i*4.72}s;--size:${12+i%4*5}px`;
+      art.append(leaf);
+    }
+    for (let i = 0; i < 28; i++) {
       const spark = document.createElement("i");
       spark.className = "spark";
       spark.style.left = (26 + (i * 43) % 73) + "%";
@@ -49,8 +57,9 @@
   const audio = $("#lofi");
   const sound = $(".music-btn");
   let active = clips, queue, index;
-  let preview, ambient = false;
+  let preview, hoverTimer, ambient = false;
   const stopPreview = () => {
+    clearTimeout(hoverTimer);
     if (!preview) return;
     preview.pause();
     preview.removeAttribute("src");
@@ -79,7 +88,7 @@
     if (tier === "main-project") {
       card.innerHTML = `
         <span class="still">
-          <img src="${path(clip.id)}-wide.webp" alt="" width="2080" height="810">
+          <img src="site/img/clash.webp" alt="" width="2080" height="810">
         </span>
         <span class="project-copy">
           <span class="project-label">Featured project</span>
@@ -100,7 +109,7 @@
       <span class="caption"><strong>${clip.title}</strong><small>${clip.category}</small></span>
       ${tier === "highlight" ? `<span class="clip-info">${clip.description}</span>` : ""}`;
     }
-    card.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") peek(card, clip); });
+    card.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") hoverTimer = setTimeout(() => peek(card, clip), 260); });
     card.addEventListener("pointerleave", stopPreview);
     card.addEventListener("click", () => openClip(clip, active));
     return card;
@@ -134,11 +143,12 @@
   for (const name of ["All", "Combat", "Skills", "Cinematics", "AI"]) {
     const button = document.createElement("button");
     const subset = name === "All" ? clips : clips.filter(c => c.category === name);
-    button.innerHTML = name + " <sup>" + subset.length + "</sup>";
+    button.innerHTML = `<svg aria-hidden="true"><use href="#i-${name.toLowerCase()}"/></svg>${name}<sup>${subset.length}</sup>`;
     button.setAttribute("aria-pressed", String(name === "All"));
     button.addEventListener("click", () => {
       showGallery(subset);
       for (const b of filters.children) b.setAttribute("aria-pressed", String(b === button));
+      highlightSection();
     });
     filters.append(button);
   }
@@ -156,6 +166,17 @@
 
   function openClip(clip, list) {
     stopPreview();
+    if (queue !== list) {
+      $(".playlist").replaceChildren(...list.map(item => {
+        const tile = document.createElement("button");
+        tile.title = item.title;
+        tile.setAttribute("aria-label", "Play " + item.title);
+        tile.innerHTML = `<img alt="" src="${path(item.id)}.webp">`;
+        tile.onclick = () => openClip(item, list);
+        return tile;
+      }));
+      $(".playlist").hidden = list.length < 2;
+    }
     queue = list;
     index = queue.indexOf(clip);
     $("#now-playing").textContent = clip.title;
@@ -163,6 +184,10 @@
     $(".description").textContent = clip.description;
     $$(".player-foot button").forEach(b => b.hidden = list.length === 1);
     if (!box.open) box.showModal();
+    const strip = $(".playlist");
+    [...strip.children].forEach((tile, i) => tile.setAttribute("aria-current", String(i === index)));
+    const selected = strip.children[index];
+    strip.scrollTo({left:selected.offsetLeft - (strip.clientWidth-selected.offsetWidth)/2, behavior:motion.matches ? "smooth" : "instant"});
     syncSound();
     player.poster = path(clip.id) + ".webp";
     player.src = path(clip.id) + ".mp4";
@@ -197,7 +222,12 @@
   });
   const links = $$("#sections a");
   const sections = links.map(a => $(a.hash));
+  const nav = $(".nav");
+  const meter = $(".scroll-meter");
   function highlightSection() {
+    nav.classList.toggle("scrolled", scrollY > 28);
+    const distance = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    meter.style.transform = "scaleX(" + Math.min(1, scrollY / distance) + ")";
     const current = sections.find(s => {
       const rect = s.getBoundingClientRect();
       return rect.top <= innerHeight * .35 && rect.bottom > innerHeight * .35;
@@ -208,6 +238,7 @@
     });
   }
   addEventListener("scroll", highlightSection, { passive: true });
+  addEventListener("resize", highlightSection);
   highlightSection();
 
   const KW = new Set("local function return if then else elseif end for while do in and or not repeat until break".split(" "));
@@ -242,8 +273,16 @@
     return { file, name, type, side: top, studio: [...ROOT[top], ...parts, name] };
   };
   const lines = (p) => (files[p] || "").split("\n").length;
-  const copy = (text, msg) => {
-    const done = () => toast(msg);
+  const copy = (text, msg, button) => {
+    const done = () => {
+      toast(msg);
+      const icon = button?.querySelector(".copy use");
+      if (icon) {
+        icon.setAttribute("href", "#tick");
+        clearTimeout(button.resetTimer);
+        button.resetTimer = setTimeout(() => icon.setAttribute("href", "#copy"), 1800);
+      }
+    };
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
     else fallbackCopy(text, done);
   };
@@ -259,6 +298,11 @@
 
   $$(".proj").forEach((proj) => {
     const btns = $$(".file", proj);
+    const selector = document.createElement("select");
+    selector.className = "file-selector";
+    selector.setAttribute("aria-label", "Choose a Luau file");
+    $(".tree", proj).before(selector);
+    selector.addEventListener("change", () => show(selector.value));
     const pre = $(".code pre", proj), crumb = $(".crumb", proj), meta = $(".code .meta", proj);
     let current = btns[0].dataset.path, rendered = false;
     const paths = btns.map((b) => b.dataset.path);
@@ -267,12 +311,14 @@
     $("[data-act=all]", proj).textContent = `Copy all ${paths.length} files`;
     btns.forEach((b) => {
       const i = info(b.dataset.path);
+      selector.add(new Option(i.file, b.dataset.path));
       b.dataset.side = i.side;
       $(".ty", b).textContent = `${i.type} · ${lines(b.dataset.path)}`;
       b.addEventListener("click", () => show(b.dataset.path));
     });
     const show = (p) => {
       current = p; rendered = true;
+      selector.value = p;
       const i = info(p);
       pre.innerHTML = render(files[p] || "");
       pre.scrollTop = 0; pre.scrollLeft = 0;
@@ -301,7 +347,7 @@
   });
 
   $$("[data-copy]").forEach((b) => b.addEventListener("click", () => {
-    copy(b.dataset.copy, b.dataset.copy + " copied");
+    copy(b.dataset.copy, "Discord username copied", b);
   }));
 
   const clock = $("[data-clock]");
