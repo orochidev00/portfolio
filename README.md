@@ -2,7 +2,7 @@
 
 Roblox scripter based in Brazil with 6+ years of experience in Luau. I build combat systems, cinematic skills, enemy AI and full games.
 
-My **[portfolio](https://orochidev00.github.io/portfolio/)** includes 15 playable demos and the full Luau source for El Thor.
+My **[portfolio](https://orochidev00.github.io/portfolio/)** includes 14 playable demos and the full Luau source for El Thor.
 
 ## Skills
 

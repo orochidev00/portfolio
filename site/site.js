@@ -29,16 +29,15 @@
     ["full-combat", "Full Combat", "Combat", "5:05", "Minazuki vs. Ulquiorra Cifer, from the opening exchange through both transformations."],
     ["blades", "Blade Combat", "Combat", "0:32", "Sword combos, hit reactions and follow-up strikes against multiple targets."],
     ["bankai", "Minazuki", "Cinematics", "0:20", "Bankai activation. Blood flows down the blade as the arena turns red."],
-    ["release", "Murciélago", "Cinematics", "0:32", "Ulquiorra’s first release, from the sword draw to the wing reveal."],
     ["kenpachi", "Kenpachi", "Cinematics", "0:19", "A close-range finisher inside Minazuki’s arena."],
-    ["duel", "Boss Duel", "Combat", "0:41", "A blade duel with Ulquiorra leading into his first release."],
-    ["ghost-slash", "Ghost Slash & Minazuki", "Skills", "0:12", "A quick slash followed by a summoned ray."],
+    ["lanza", "Lanza del Relámpago", "Skills", "0:16", "A charged lance blasts apart the arena on impact."],
+    ["release", "Murciélago", "Cinematics", "0:32", "Ulquiorra’s first release, from the sword draw to the wing reveal."],
+    ["ghost-slash", "Shikai Skills", "Skills", "0:12", "A quick slash followed by a summoned ray."],
     ["blood-arts", "Bankai Skills", "Skills", "0:25", "Thorns, Thrust and Hemorrhage in the blood arena."],
     ["bala", "Bala & Cero Oscuras", "Skills", "0:18", "A quick projectile and a charged blast at range."],
     ["segunda", "Segunda Etapa", "Cinematics", "0:23", "The second release changes the character model and unlocks a new moveset."],
     ["luz", "Luz de la Luna", "Skills", "0:23", "Luz de la Luna, Cero Oscuras and Rasante in the first release."],
-    ["rasante", "Rasante Negro", "Skills", "0:14", "Caída del Cielo, Cero Oscuras and Rasante Negro in the second release."],
-    ["lanza", "Lanza del Relámpago", "Skills", "0:16", "A charged lance blasts apart the arena on impact."],
+    ["rasante", "Segunda Skills", "Skills", "0:14", "Caída del Cielo, Cero Oscuras and Rasante Negro in the second release."],
     ["work2", "El Thor", "Skills", "0:09", "Lightning strikes the target and throws up rings of rock. View the source code below the gallery."],
     ["work5", "Horror AI", "AI", "0:27", "An enemy stalks the player through dark corridors before giving chase."]
   ].map(([id, title, category, time, description]) => ({ id, title, category, time, description }));
@@ -117,10 +116,10 @@
       return;
     }
     gallery.className = "showcase";
-    const [main, blades, bankai, ...others] = clips;
+    const [main, blades, bankai, kenpachi, lanza, ...others] = clips;
     gallery.append(makeCard(main, "main-project"));
     for (const [title, items, tier] of [
-      ["Highlights", [blades, bankai], "highlight"],
+      ["Highlights", [blades, bankai, kenpachi, lanza], "highlight"],
       ["More demos", others, ""]
     ]) {
       const heading = document.createElement("h3");
