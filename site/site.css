@@ -394,6 +394,13 @@ h2 { gap:18px }
 .contact h2 em { font-style:normal; color:var(--hot) }
 .contact .bio { margin-top:32px; padding-top:24px; border-top:1px solid #e6c19438 }
 .contact img { mask-image:linear-gradient(90deg,transparent,black 44%) }
+@media (min-width:1101px) {
+  .contact .wrap { min-height:clamp(340px,26vw,376px) }
+  .contact img {
+    left:50%; right:auto; width:min(50%,712px); object-position:50% 51%;
+    mask-image:linear-gradient(90deg,transparent,black 32% 83%,transparent);
+  }
+}
 .contact .actions .watch { color:var(--gold-2); font-weight:600 }
 footer .logo { gap:8px; font-size:16px }
 footer .logo svg { width:29px; height:29px }
