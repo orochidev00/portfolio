@@ -3,158 +3,128 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orochi · Roblox Scripter</title>
-<meta name="description" content="Orochi, Roblox scripter from Brazil. Combat, enemy AI and full games, built server-side so exploiters get nothing. Replies the same day.">
+<meta name="description" content="Orochi’s Roblox portfolio. Explore combat systems, enemy AI, cinematic skills and Luau source code.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Orochi">
 <meta property="og:title" content="Orochi · Roblox Scripter">
-<meta property="og:description" content="Sharp code. Heavy hits. Combat, enemy AI and full games, built server-side so exploiters get nothing.">
+<meta property="og:description" content="Orochi’s Roblox portfolio. Explore combat systems, enemy AI, cinematic skills and Luau source code.">
 <meta property="og:url" content="https://orochidev00.github.io/portfolio/">
 <meta property="og:image" content="https://orochidev00.github.io/portfolio/site/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Orochi, Roblox scripter. Sharp code. Heavy hits.">
+<meta property="og:image:alt" content="Orochi, Roblox scripter.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="site/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="site/img/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="site/img/apple-touch-icon.png">
-<meta name="theme-color" content="#0f0d0c">
+<meta name="theme-color" content="#0b0b0e">
 <link rel="stylesheet" href="site/fonts.css">
 <link rel="stylesheet" href="site/site.css">
-<script>(function () {
-var d = document.documentElement, done = function () { d.classList.add("fonts") };
-d.classList.add("js");
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("motion");
-if (document.fonts) document.fonts.load('800 35px "Shippori Mincho"', "大蛇").then(done, done); else done();
-setTimeout(function () { d.classList.add("ready") }, 6000);
-})()</script>
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="stamp" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="11" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -14 0 0 0 9.6" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
-<div class="loader" aria-hidden="true"><div class="loader-mark"><span class="seal loader-seal">大蛇</span><span class="loader-word">OROCHI</span><span class="loader-bar"><i></i></span></div></div>
+<body id="top">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="crest" viewBox="0 0 48 48">
+    <g fill="currentColor" stroke="none">
+      <path d="M1 5Q24 12 47 5L44 12Q24 17 4 12ZM5 17H43V21H5Z"/>
+      <path d="M11 12L17 13L15 42L8 44ZM37 12L31 13L33 42L40 44ZM22 12H26V19H22Z"/>
+      <circle cx="24" cy="30" r="5"/>
+    </g>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5H19V19"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3V21M4 13L12 21L20 13"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3V16H5"/></symbol>
+  <symbol id="discord" viewBox="0 0 24 24">
+    <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M5 4.6a20 20 0 0 1 4.2-1.4L10 5a19 19 0 0 1 4 0l.8-1.8A19 19 0 0 1 19 4.6c2.6 3.7 3.9 7.8 3.7 12.3a18 18 0 0 1-5.7 3l-1.3-2 2.1-1.1-.5-.4a13 13 0 0 1-10.6 0l-.5.4 2.1 1.1-1.3 2a18 18 0 0 1-5.7-3C1 12.4 2.4 8.3 5 4.6Zm3.5 10.1a1.9 2.2 0 1 0 0-4.4 1.9 2.2 0 1 0 0 4.4Zm7 0a1.9 2.2 0 1 0 0-4.4 1.9 2.2 0 1 0 0 4.4Z"/>
+  </symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M8 4L16 12L8 20"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></symbol>
+</svg>
+<a class="skip" href="#work">Skip to work</a>
 <header class="nav">
-<div class="wrap">
-<a class="logo" href="#top"><span class="seal" aria-hidden="true">大蛇</span>OROCHI</a>
-<nav class="nav-links" aria-label="Sections"><a href="#work">Work</a><a href="#source">Source</a><a href="#reviews">Reviews</a><a href="#pricing">Pricing</a></nav>
-<span class="status">Taking commissions</span>
-<button class="music-btn" type="button" aria-pressed="false" aria-label="Toggle ambient music"><span aria-hidden="true">♪</span> <span class="txt">Ambient off</span></button>
-<a class="btn small" href="#contact">Hire me</a>
-</div>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg><use href="#crest"/></svg>Orochi</a>
+    <nav id="sections" aria-label="Sections">
+      <a href="#work">Work</a><a href="#source">Source</a><a href="#reviews">Reviews</a><a href="#pricing">Pricing</a>
+    </nav>
+    <div class="tools">
+      <button class="music-btn" type="button" aria-pressed="false" aria-label="Toggle ambient music">
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="txt">Sound off</span>
+      </button>
+      <a class="btn small" href="#contact">Hire me <svg><use href="#arrow"/></svg></a>
+      <button class="menu" aria-label="Menu" aria-controls="sections" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
 </header>
+<main>
+  <section class="hero" aria-labelledby="name">
+    <div class="art"><img fetchpriority="high" src="site/img/hero.webp" alt="Orochi beneath a crimson moon at a forest shrine"></div>
+    <div class="wrap">
+      <div class="intro">
+        <p class="kicker">Roblox scripter</p>
+        <h1 id="name"><img fetchpriority="high" src="site/img/orochi.webp" alt="Orochi"><span class="seal" lang="ja" aria-hidden="true">大蛇</span></h1>
+        <p class="lead">I build combat systems, enemy AI and cinematic skills for Roblox games. Six years of scripting in Luau.</p>
+        <div class="actions">
+          <a class="btn" href="#work">View work <svg><use href="#down"/></svg></a>
+          <button class="btn ghost" data-copy="oroch1n" aria-label="Copy Discord username oroch1n"><svg><use href="#discord"/></svg> @oroch1n <svg class="copy"><use href="#copy"/></svg></button>
+        </div>
+        <div class="availability"><span class="status">Open for commissions</span><i></i>São Paulo, BR <time data-clock></time></div>
+      </div>
+    </div>
+  </section>
+  <section class="section wrap" id="work" aria-labelledby="work-title">
+    <div class="work-head">
+      <h2 id="work-title">Work</h2>
+      <div class="filters" role="group" aria-label="Filter work"></div>
+    </div>
+    <div class="grid" id="gallery"></div>
+    <noscript>Enable JavaScript for the video gallery, or <a href="site/media/full-combat.mp4">watch the full battle</a>.</noscript>
+  </section>
 
-<main id="top">
-<section class="hero">
-<div class="leaves" aria-hidden="true"></div>
-<div class="wrap">
-<div>
-<h1 class="display">Sharp code.<br><span class="accent">Heavy hits.</span></h1>
-<p class="hero-intro">I'm Orochi, a Roblox scripter with six years of Luau behind me. I build combat that lands, enemies that think, and full games from an empty baseplate: tycoons, shops, saving, UI and VFX. Everything that matters runs on the server, so exploiters get nothing.</p>
-<p class="hero-note">Based in Brazil (UTC−3). 14 reviews, all five stars. Replies the same day.</p>
-<div class="hero-actions"><a class="btn" href="https://discord.com/users/oroch1n" target="_blank" rel="noreferrer">Message me on Discord</a><a class="btn ghost" href="#work">See the work</a></div>
-</div>
-<div class="hero-art"><img src="site/img/hero.webp" alt="Orochi, ronin avatar with a horned kasa under a red moon"></div>
-</div>
-</section>
-
-<section class="section" id="work" data-kanji="作品">
-<div class="section-art" aria-hidden="true"><img src="site/media/work7.webp" alt="" loading="lazy" draggable="false"></div>
-<div class="wrap">
-<div class="section-head">
-<div><span class="stroke"></span><h2 class="display">Work</h2></div>
-<p>Most of this was built for clients, so the code stays private. El Thor and Plunge are the exception, with full source below.</p>
-</div>
-
-<div class="reel">
-<figure class="item featured">
-<button class="media" type="button" data-full="site/media/work4.mp4" aria-label="Play Spear Combat with sound"><video data-src="site/media/work4-preview.mp4" poster="site/media/work4.webp" muted loop playsinline preload="none"></video><span class="badge">▶ Play</span></button>
-<figcaption class="cap"><span class="case-num">01</span><h3 class="display">Spear Combat</h3><p>Every strike gets a reaction, and every reaction draws blood.</p></figcaption>
-</figure>
-
-<div class="grid">
-<figure class="item">
-<div class="media"><video data-src="site/media/work1.mp4" poster="site/media/work1.webp" muted loop playsinline preload="none"></video></div>
-<figcaption class="cap"><span class="case-num">02</span><h3 class="display">Fists Combat</h3><p>Fluid hand-to-hand combos, with a parry that rewards good timing.</p></figcaption>
-</figure>
-<figure class="item">
-<button class="media" type="button" data-full="site/media/work5.mp4" aria-label="Play Horror AI with sound"><video data-src="site/media/work5-preview.mp4" poster="site/media/work5.webp" muted loop playsinline preload="none"></video><span class="badge">▶ Play</span></button>
-<figcaption class="cap"><span class="case-num">03</span><h3 class="display">Horror AI</h3><p>Stalks you from the dark, then hunts you down when you least expect it.</p></figcaption>
-</figure>
-<figure class="item">
-<div class="media"><video data-src="site/media/work3.mp4" poster="site/media/work3.webp" muted loop playsinline preload="none"></video></div>
-<figcaption class="cap"><span class="case-num">04</span><h3 class="display">Plunge</h3><p>Leap, dive, slam. Anyone near the landing goes flying. <a href="#src-plunge">Read the source →</a></p></figcaption>
-</figure>
-<figure class="item">
-<div class="media"><video data-src="site/media/work6.mp4" poster="site/media/work6.webp" muted loop playsinline preload="none"></video></div>
-<figcaption class="cap"><span class="case-num">05</span><h3 class="display">Bow Demonstration</h3><p>Arrows lodge where they land and drop out based on how deep they sank.</p></figcaption>
-</figure>
-</div>
-
-<figure class="item featured">
-<button class="media" type="button" data-full="site/media/work2.mp4" aria-label="Play El Thor with sound"><video data-src="site/media/work2-preview.mp4" poster="site/media/work2.webp" muted loop playsinline preload="none"></video><span class="badge">▶ Play</span></button>
-<figcaption class="cap"><span class="case-num">06</span><h3 class="display">El Thor</h3><p>A pillar of lightning drops from the clouds and splits the ground into rings of rock. <a href="#src-elthor">Read the source →</a></p></figcaption>
-</figure>
-</div>
-</div>
-</section>
-
-<section class="section source" id="source" data-kanji="源">
-<div class="section-art" aria-hidden="true"><img src="site/media/work8.webp" alt="" loading="lazy" draggable="false"></div>
-<div class="wrap">
-<div class="section-head">
-<div><span class="stroke"></span><h2 class="display">Source code</h2></div>
-<p>Two skills, every line included, laid out exactly where they live in Studio. Read them file by file or copy a whole skill in one click.</p>
-</div>
-<article class="proj" id="src-elthor" data-project="elthor">
-<header class="proj-head"><span class="case-num">01</span><h3 class="display proj-title">El Thor</h3><span class="key"><kbd>Q</kbd>to cast</span><span class="proj-meta" data-stats=""></span></header>
-<p class="proj-sum">Enel's signature move from One Piece. A storm cloud locks over your target, lightning drops, and the ground shatters into rings that copy whatever it struck.</p>
-<ol class="flow"><li><span class="label">1 · Your client</span><p>Press Q. It reads your aim and builds the cloud, the beam and the hand glow.</p></li><li><span class="label">2 · Server</span><p>Verifies range, line of sight and cooldown, then deals 50 damage in 30 studs and ragdolls NPCs.</p></li><li><span class="label">3 · Everyone</span><p>Bolts, black-and-white flash frames, cracks and rock rings. Nothing left behind.</p></li></ol>
-<div class="explorer">
-<nav class="tree" aria-label="El Thor files"><div class="grp"><span class="grp-name">StarterPlayerScripts › Client</span><button class="file" type="button" data-path="client/Skills/ElThor.client.lua"><span class="fn">ElThor</span><span class="ty"></span><span class="role">Start here. Input, aiming, cloud and beam.</span></button><button class="file" type="button" data-path="client/Controllers/KnockbackReceiver.client.lua"><span class="fn">KnockbackReceiver</span><span class="ty"></span><span class="role">Applies knockback to your own character when the server asks.</span></button></div><div class="grp"><span class="grp-name">ServerScriptService › Server</span><button class="file" type="button" data-path="server/Skills/ElThor.server.lua"><span class="fn">ElThor</span><span class="ty"></span><span class="role">Checks range, sight and cooldown. Damage, ragdoll, knockback.</span></button></div><div class="grp"><span class="grp-name">ReplicatedStorage › Shared › Modules</span><button class="file" type="button" data-path="shared/Modules/ElThorFX.lua"><span class="fn">ElThorFX</span><span class="ty"></span><span class="role">The strike itself: bolts, flash, cracks, rock rings.</span></button><button class="file" type="button" data-path="shared/Modules/SkillFX.lua"><span class="fn">SkillFX</span><span class="ty"></span><span class="role">Toolbox both skills share: shake, FOV, dust, rocks, impact frames.</span></button><button class="file" type="button" data-path="shared/Modules/Knockback.lua"><span class="fn">Knockback</span><span class="ty"></span><span class="role">Moves whoever got hit on the client that owns the body, so it never rubber-bands.</span></button><button class="file" type="button" data-path="shared/Modules/Characters.lua"><span class="fn">Characters</span><span class="ty"></span><span class="role">Finds every character, builds raycast filters, checks line of sight.</span></button></div></nav>
+  <section class="section source" id="source">
+    <div class="wrap">
+      <h2>Source code</h2>
+      <article class="proj" id="src-elthor">
+        <header class="proj-head"><h3>El Thor</h3><span class="proj-meta" data-stats></span>
+          <button class="watch" data-watch="work2"><svg><use href="#play"/></svg>Watch demo</button>
+        </header>
+        <p class="summary">Press <kbd>Q</kbd> to call down lightning. The client handles aim and effects. The server checks range, line of sight and cooldown before dealing damage and applying knockback.</p>
+        <div class="explorer">
+<nav class="tree" aria-label="El Thor files"><div class="grp"><span class="grp-name">StarterPlayerScripts › Client</span><button class="file" type="button" data-path="client/Skills/ElThor.client.lua"><span class="fn">ElThor</span><span class="ty"></span><span class="role">Start here. Input, aiming, cloud and beam.</span></button><button class="file" type="button" data-path="client/Controllers/KnockbackReceiver.client.lua"><span class="fn">KnockbackReceiver</span><span class="ty"></span><span class="role">Applies knockback to your own character when the server asks.</span></button></div><div class="grp"><span class="grp-name">ServerScriptService › Server</span><button class="file" type="button" data-path="server/Skills/ElThor.server.lua"><span class="fn">ElThor</span><span class="ty"></span><span class="role">Checks range, sight and cooldown. Damage, ragdoll, knockback.</span></button></div><div class="grp"><span class="grp-name">ReplicatedStorage › Shared › Modules</span><button class="file" type="button" data-path="shared/Modules/ElThorFX.lua"><span class="fn">ElThorFX</span><span class="ty"></span><span class="role">The strike itself: bolts, flash, cracks, rock rings.</span></button><button class="file" type="button" data-path="shared/Modules/SkillFX.lua"><span class="fn">SkillFX</span><span class="ty"></span><span class="role">Camera shake, FOV, dust, rocks and impact frames.</span></button><button class="file" type="button" data-path="shared/Modules/Knockback.lua"><span class="fn">Knockback</span><span class="ty"></span><span class="role">Moves whoever got hit on the client that owns the body, so it never rubber-bands.</span></button><button class="file" type="button" data-path="shared/Modules/Characters.lua"><span class="fn">Characters</span><span class="ty"></span><span class="role">Finds every character, builds raycast filters, checks line of sight.</span></button></div></nav>
 <div class="code">
 <div class="code-head"><div class="crumb"></div><span class="meta"></span><button type="button" data-act="copy">Copy</button><button type="button" data-act="dl">Download</button></div>
 <pre tabindex="0" aria-label="Lua source"></pre>
 </div>
 </div>
 <div class="proj-foot"><p><span class="label">Needs in Studio</span><code>ReplicatedStorage.Assets.VFX</code> with <code>Cloud</code>, <code>Floor</code>, <code>HandVFX</code> and <code>Beam</code>.</p><button class="btn ghost small" type="button" data-act="all">Copy all files</button></div>
-</article>
-<article class="proj" id="src-plunge" data-project="plunge">
-<header class="proj-head"><span class="case-num">02</span><h3 class="display proj-title">Plunge</h3><span class="key"><kbd>F</kbd>to cast</span><span class="proj-meta" data-stats=""></span></header>
-<p class="proj-sum">A diving slam. You leap forward, drop out of the air and hit the ground hard enough to launch anyone near the landing.</p>
-<ol class="flow"><li><span class="label">1 · Your client</span><p>Press F. Leap, dive, land. Each phase reports to the server.</p></li><li><span class="label">2 · Server</span><p>Checks you're really where you claim, then runs the hitbox: 20 damage plus knockback.</p></li><li><span class="label">3 · Everyone</span><p>Red afterimages, an FOV punch, impact frames, dust, and rocks that sink back into the ground.</p></li></ol>
-<div class="explorer">
-<nav class="tree" aria-label="Plunge files"><div class="grp"><span class="grp-name">StarterPlayerScripts › Client</span><button class="file" type="button" data-path="client/Skills/Plunge.client.lua"><span class="fn">Plunge</span><span class="ty"></span><span class="role">Start here. Input, leap and landing.</span></button><button class="file" type="button" data-path="client/Controllers/KnockbackReceiver.client.lua"><span class="fn">KnockbackReceiver</span><span class="ty"></span><span class="role">Applies knockback to your own character when the server asks.</span></button></div><div class="grp"><span class="grp-name">ServerScriptService › Server</span><button class="file" type="button" data-path="server/Skills/Plunge.server.lua"><span class="fn">Plunge</span><span class="ty"></span><span class="role">Validates each phase, cooldown, hitbox, damage, VFX.</span></button></div><div class="grp"><span class="grp-name">ReplicatedStorage › Shared › Modules</span><button class="file" type="button" data-path="shared/Modules/PlungeFX.lua"><span class="fn">PlungeFX</span><span class="ty"></span><span class="role">Afterimages, FOV, impact frames, slam dust.</span></button><button class="file" type="button" data-path="shared/Modules/SkillFX.lua"><span class="fn">SkillFX</span><span class="ty"></span><span class="role">Toolbox both skills share: shake, FOV, dust, rocks, impact frames.</span></button><button class="file" type="button" data-path="shared/Modules/Knockback.lua"><span class="fn">Knockback</span><span class="ty"></span><span class="role">Moves whoever got hit on the client that owns the body, so it never rubber-bands.</span></button><button class="file" type="button" data-path="shared/Modules/Characters.lua"><span class="fn">Characters</span><span class="ty"></span><span class="role">Finds every character, builds raycast filters, checks line of sight.</span></button></div></nav>
-<div class="code">
-<div class="code-head"><div class="crumb"></div><span class="meta"></span><button type="button" data-act="copy">Copy</button><button type="button" data-act="dl">Download</button></div>
-<pre tabindex="0" aria-label="Lua source"></pre>
-</div>
-</div>
-<div class="proj-foot"><p><span class="label">Needs in Studio</span><code>ReplicatedStorage.Assets.VFX</code> with <code>Main</code> and <code>Slam</code>.</p><button class="btn ghost small" type="button" data-act="all">Copy all files</button></div>
-</article>
-</div>
-</section>
-
-<section class="section" id="reviews" data-kanji="評">
-<div class="wrap reviews-grid">
-<div class="score"><b>5.0</b><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>14 reviews, and every single one is five stars across service, communication and recommendation.</p></div>
-<ul class="quotes">
+      </article>
+    </div>
+  </section>
+  <section class="section wrap" id="reviews">
+    <h2>Reviews</h2>
+    <div class="reviews-grid">
+      <div class="score"><b>5.0</b><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>14 client reviews</p></div></div>
+      <ul class="quotes">
 <li><blockquote>“Very straight forward and got the work done.”</blockquote><cite>@zerokazi</cite></li>
 <li><blockquote>“Great work, got everything done quickly.”</blockquote><cite>@jacks96</cite></li>
 <li><blockquote>“Delivered above the brief. Will hire again.”</blockquote><cite>@client_pv</cite></li>
 <li><blockquote lang="pt">“Valor bom e justo, Henry muito gente boa.”</blockquote><cite>@ufogames_ <i>(fair price, great guy to work with)</i></cite></li>
 </ul>
-</div>
-</section>
-
-<section class="section" id="pricing" style="padding-top:0" data-kanji="価">
-<div class="section-art" aria-hidden="true"><img src="site/media/work9.webp" alt="" loading="lazy" draggable="false"></div>
-<div class="wrap">
-<div class="section-head">
-<div><span class="stroke"></span><h2 class="display">Pricing</h2></div>
-<p>Scripting rates. Animations and VFX assets are quoted separately, or bundled if you want the whole package.</p>
-</div>
-<div class="price-group"><span class="label">Systems</span>
+    </div>
+  </section>
+  <section id="pricing">
+    <div class="banner">
+      <img src="site/img/minazuki.webp" srcset="site/img/minazuki-small.webp 1536w, site/img/minazuki.webp 3840w" sizes="(max-width: 680px) 150vw, 100vw" loading="lazy" alt="Minazuki, a curved red blade dripping in a field of blood">
+      <div class="wrap">
+        <h2>Pricing</h2>
+        <p>Scripting rates in USD and Robux. Animation and VFX assets can be quoted separately or bundled with your project.</p>
+      </div>
+    </div>
+    <div class="wrap rates">
+      <div class="price-group"><span class="label">Systems</span>
 <div class="price-row"><h3>Simple</h3><p>Small mechanics, done in one script.<i>Currency, leaderboard, basic shop</i></p><span class="usd">$20 – $100</span><span class="rbx">5k – 25k R$</span></div>
 <div class="price-row"><h3>Medium</h3><p>Multi-part systems with UI and networking.<i>Quest system, mid-size combat</i></p><span class="usd">$100 – $250</span><span class="rbx">25k – 65k R$</span></div>
-<div class="price-row"><h3>Complex</h3><p>Deep systems that live or die by their tuning.<i>Pet system, advanced combat, AI</i></p><span class="usd">$250 – $750</span><span class="rbx">65k – 190k R$</span></div>
+<div class="price-row"><h3>Complex</h3><p>Systems with custom behavior and balancing.<i>Pet system, advanced combat, AI</i></p><span class="usd">$250 – $750</span><span class="rbx">65k – 190k R$</span></div>
 </div>
 <div class="price-group"><span class="label">Full games</span>
 <div class="price-row"><h3>Simple</h3><p>One tight core loop.<i>Obby, tycoon, simulator MVP</i></p><span class="usd">$750+</span><span class="rbx">190k+ R$</span></div>
@@ -162,50 +132,49 @@ setTimeout(function () { d.classList.add("ready") }, 6000);
 <div class="price-row"><h3>Complex</h3><p>Big scope, with updates after launch.<i>Action RPG, anime fighter, horror</i></p><span class="usd">$1,800+</span><span class="rbx">450k+ R$</span></div>
 </div>
 <div class="price-notes">
-<p><strong>Payment:</strong> Wise preferred (lower fees), PayPal accepted. Robux depends on the project, 5,000 R$ minimum.</p>
+<p>I prefer Wise and also accept PayPal. Robux payments start at 5,000 R$ and depend on the project.</p>
 <p><strong>Not sure where you fit?</strong> Tell me what you need and I'll point you to the right tier. Quotes are always free.</p>
 </div>
-</div>
-</section>
-
-<section class="section contact" id="contact" data-kanji="縁">
-<div class="wrap contact-grid">
-<div>
-<span class="stroke"></span><h2 class="display">Name the job.</h2>
-<p class="contact-lead">Send me <strong>what you need, your deadline and your budget</strong> on Discord. You'll get a price and a timeline the same day. Open to part-time roles too.</p>
-<div style="margin-top:32px"><a class="btn" href="https://discord.com/users/oroch1n" target="_blank" rel="noreferrer">Message me on Discord</a></div>
-<div class="channels">
-<div class="channel"><span class="label">Discord</span><span class="v">@oroch1n</span><span class="acts"><button type="button" data-copy="oroch1n">Copy</button><a href="https://discord.com/users/oroch1n" target="_blank" rel="noreferrer">Open ↗</a></span></div>
-<div class="channel"><span class="label">X</span><span class="v">@OrochiDev007</span><span class="acts"><a href="https://x.com/OrochiDev007" target="_blank" rel="noreferrer">Open ↗</a></span></div>
-</div>
-</div>
-<aside class="about">
-<div class="about-img"><img src="site/img/about.webp" alt="Orochi seen from behind, katana on his back, walking toward a torii under a red moon" loading="lazy"></div>
-<div class="about-body">
-<span class="seal about-seal" aria-hidden="true">大蛇</span>
-<h3>Orochi</h3>
-<p class="about-role">Roblox scripter · Brazil</p>
-<p class="about-bio">Six years ago I was scripting small things for friends. Now it's full systems and full games. I work solo, so you always talk straight to the person writing your code.</p>
-<dl class="facts"><div><dt>Years in Luau</dt><dd>6</dd></div><div><dt>Reviews</dt><dd>14</dd></div><div><dt>Rating</dt><dd>5.0</dd></div></dl>
-<div class="clock"><span>São Paulo · UTC−3</span><span>Now <b data-clock="">--:--</b></span></div>
-</div>
-</aside>
-</div>
-</section>
+    </div>
+  </section>
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <div>
+        <span class="status">Open for commissions</span>
+        <h2>Let’s work together.</h2>
+        <p>Send your idea, budget and deadline on Discord. I’ll reply with a quote and timeline the same day.</p>
+        <div class="actions">
+          <button class="btn" data-copy="oroch1n"><svg><use href="#discord"/></svg> Copy @oroch1n <svg class="copy"><use href="#copy"/></svg></button>
+          <a class="watch" href="https://create.roblox.com/talent/creators/291349970" rel="noreferrer" target="_blank">Talent Hub <svg><use href="#arrow"/></svg></a>
+        </div>
+        <p class="bio">Based in Brazil. I work solo, so you’ll speak directly with the person writing your code. I’m also open to part-time roles.</p>
+      </div>
+      <img src="site/img/about.webp" loading="lazy" alt="Orochi walking toward the torii gate beneath a red moon">
+    </div>
+  </section>
 </main>
-
-<footer>
-<div class="sign" aria-hidden="true"><span class="word">OROCHI</span><span class="seal big">大蛇</span></div>
-<div class="wrap"><span>© 2026 Orochi</span><span><a href="https://x.com/OrochiDev007" target="_blank" rel="noreferrer">X</a> · <a href="https://discord.com/users/oroch1n" target="_blank" rel="noreferrer">Discord</a></span></div></footer>
-
-<div class="toast" role="status" aria-live="polite"></div>
-<dialog class="lightbox" aria-label="Video player">
-<button class="close" type="button">Close ✕</button>
-<video controls playsinline controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback></video>
+<footer><div class="wrap">
+  <span>© 2026 Orochi</span>
+  <a href="https://x.com/OrochiDev007" target="_blank" rel="noreferrer">X / Twitter <svg><use href="#arrow"/></svg></a>
+  <a href="#top">Back to top <svg class="up"><use href="#down"/></svg></a>
+</div></footer>
+<div class="toast" role="status"></div>
+<dialog class="lightbox" aria-labelledby="now-playing">
+  <div class="player">
+    <div class="player-head">
+      <div><span class="counter"></span><h3 id="now-playing" aria-live="polite"></h3></div>
+      <button class="close" aria-label="Close player" autofocus><svg><use href="#close"/></svg></button>
+    </div>
+    <video controls playsinline preload="none"></video>
+    <div class="player-foot">
+      <button class="prev" aria-label="Previous video"><svg><use href="#next"/></svg></button>
+      <span class="description"></span>
+      <button class="next" aria-label="Next video"><svg><use href="#next"/></svg></button>
+    </div>
+  </div>
 </dialog>
-<audio id="lofi" src="site/audio/ambient.mp3" loop="" preload="none"></audio>
+<audio id="lofi" src="site/audio/ambient.mp3" loop preload="none"></audio>
 <script src="site/code/sources.js"></script>
 <script src="site/site.js"></script>
-
-
-</body></html>
+</body>
+</html>

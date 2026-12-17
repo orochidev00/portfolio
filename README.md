@@ -1,8 +1,8 @@
 # Orochi · Luau Programmer & CS Grad
 
-Roblox scripter with 6+ years of Luau. I build combat that lands, enemies that think, and full games from an empty baseplate. Everything that matters runs on the server, so exploiters get nothing.
+Roblox scripter based in Brazil with 6+ years of experience in Luau. I build combat systems, cinematic skills, enemy AI and full games.
 
-My **[portfolio](https://orochidev00.github.io/portfolio/)** has combat systems, enemy AI and VFX skills in action, plus the full source of two of them.
+My **[portfolio](https://orochidev00.github.io/portfolio/)** includes 15 playable demos and the full Luau source for El Thor.
 
 ## Skills
 
@@ -16,4 +16,4 @@ My **[portfolio](https://orochidev00.github.io/portfolio/)** has combat systems,
 - **Discord:** `@oroch1n`
 - **Roblox Talent Hub:** [orochixz00](https://create.roblox.com/talent/creators/291349970)
 - **X:** [@OrochiDev007](https://x.com/OrochiDev007)
-- **Payment:** USD via Wise or PayPal
+- **Payment:** USD via Wise or PayPal, Robux by arrangement
