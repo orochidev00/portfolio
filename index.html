@@ -22,7 +22,6 @@
 <link rel="apple-touch-icon" href="site/img/apple-touch-icon.png">
 <meta name="theme-color" content="#0b0b0e">
 <link rel="stylesheet" href="site/fonts.css">
-<link rel="preload" as="image" href="site/img/shrine.webp">
 <link rel="stylesheet" href="site/site.css">
 </head>
 <body id="top">
@@ -81,7 +80,12 @@
 </header>
 <main>
   <section class="hero" aria-labelledby="name">
-    <div class="art"><img fetchpriority="high" src="site/img/shrine.webp" alt="Orochi’s R15 avatar in a horned samurai hat beneath a crimson moon"></div>
+    <div class="art">
+      <picture>
+        <source media="(max-width:710px)" srcset="site/img/shrine-mobile.webp">
+        <img width="1923" height="818" fetchpriority="high" src="site/img/shrine.webp" alt="Orochi’s R15 avatar in a horned samurai hat beneath a crimson moon">
+      </picture>
+    </div>
     <div class="wrap">
       <div class="intro">
         <p class="kicker">Roblox scripter <i></i> Luau developer</p>
@@ -93,6 +97,10 @@
         </div>
         <div class="availability"><span class="status">Open for commissions</span><i></i><svg aria-hidden="true"><use href="#pin"/></svg>São Paulo, BR <time data-clock></time></div>
       </div>
+      <button class="reel" data-watch="full-combat" aria-label="Play Full Combat, 5 minutes 5 seconds">
+        <span class="dial"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" stroke-dasharray="0.6 4.1124"/><path d="M32 2a30 30 0 0 1 30 30"/></svg><svg><use href="#play"/></svg></span>
+        <span>Full Combat<small>Watch fight · 5:05</small></span>
+      </button>
     </div>
   </section>
   <div class="chapter-break" aria-hidden="true"><i></i><svg><use href="#bloom"/></svg><i></i></div>
@@ -106,18 +114,19 @@
   </section>
 
   <section class="section source" id="source">
-    <img class="section-art" src="site/media/work8.webp" alt="" loading="lazy">
+    <img class="section-art" decoding="async" data-src="site/media/work8.webp" alt="" loading="lazy">
     <div class="wrap">
       <h2><span class="mark" lang="ja" aria-hidden="true">源</span>Source code</h2>
       <article class="proj" id="src-elthor">
-        <header class="proj-head"><h3>El Thor</h3><span class="proj-meta" data-stats></span>
+        <header class="proj-head"><h3>El Thor</h3><span class="proj-meta" data-stats>7 files · 1,396 lines</span>
           <button class="watch" data-watch="work2"><svg><use href="#play"/></svg>Watch demo</button>
         </header>
         <p class="summary">Press <kbd>Q</kbd> to call down lightning. The client handles aim and effects. The server checks range, line of sight and cooldown before dealing damage and applying knockback.</p>
         <div class="explorer">
+<select class="file-selector" aria-label="Choose a Luau file" disabled></select>
 <nav class="tree" aria-label="El Thor files"><div class="grp"><span class="grp-name">StarterPlayerScripts › Client</span><button class="file" type="button" data-path="client/Skills/ElThor.client.lua"><span class="fn">ElThor</span><span class="ty"></span><span class="role">Start here. Input, aiming, cloud and beam.</span></button><button class="file" type="button" data-path="client/Controllers/KnockbackReceiver.client.lua"><span class="fn">KnockbackReceiver</span><span class="ty"></span><span class="role">Applies knockback to your own character when the server asks.</span></button></div><div class="grp"><span class="grp-name">ServerScriptService › Server</span><button class="file" type="button" data-path="server/Skills/ElThor.server.lua"><span class="fn">ElThor</span><span class="ty"></span><span class="role">Checks range, sight and cooldown. Damage, ragdoll, knockback.</span></button></div><div class="grp"><span class="grp-name">ReplicatedStorage › Shared › Modules</span><button class="file" type="button" data-path="shared/Modules/ElThorFX.lua"><span class="fn">ElThorFX</span><span class="ty"></span><span class="role">The strike itself: bolts, flash, cracks, rock rings.</span></button><button class="file" type="button" data-path="shared/Modules/SkillFX.lua"><span class="fn">SkillFX</span><span class="ty"></span><span class="role">Camera shake, FOV, dust, rocks and impact frames.</span></button><button class="file" type="button" data-path="shared/Modules/Knockback.lua"><span class="fn">Knockback</span><span class="ty"></span><span class="role">Moves whoever got hit on the client that owns the body, so it never rubber-bands.</span></button><button class="file" type="button" data-path="shared/Modules/Characters.lua"><span class="fn">Characters</span><span class="ty"></span><span class="role">Finds every character, builds raycast filters, checks line of sight.</span></button></div></nav>
 <div class="code">
-<div class="code-head"><div class="crumb"></div><span class="meta"></span><button type="button" data-act="copy">Copy</button><button type="button" data-act="dl">Download</button></div>
+<div class="code-head"><div class="crumb"><span>StarterPlayer</span><i>›</i><span>StarterPlayerScripts</span><i>›</i><span>Client</span><i>›</i><span>Skills</span><i>›</i><b>ElThor</b></div><span class="meta">LocalScript · 212 lines</span><button type="button" data-act="copy">Copy</button><button type="button" data-act="dl">Download</button></div>
 <pre tabindex="0" aria-label="Lua source"></pre>
 </div>
 </div>
@@ -126,7 +135,7 @@
     </div>
   </section>
   <section class="section" id="reviews">
-    <img class="section-art" src="site/media/work7.webp" alt="" loading="lazy">
+    <img class="section-art" decoding="async" data-src="site/media/work7.webp" alt="" loading="lazy">
     <div class="wrap">
     <h2><span class="mark" lang="ja" aria-hidden="true">評</span>Reviews</h2>
     <div class="reviews-grid">
@@ -177,7 +186,10 @@
         </div>
         <p class="bio">Based in Brazil. I work solo, so you’ll speak directly with the person writing your code. I’m also open to part-time roles.</p>
       </div>
-      <img src="site/img/about.webp" loading="lazy" alt="Orochi walking toward the torii gate beneath a red moon">
+      <picture>
+        <source media="(max-width:710px)" srcset="site/img/about-mobile.webp">
+        <img src="site/img/about.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Orochi walking toward the torii gate beneath a red moon">
+      </picture>
     </div>
   </section>
 </main>
@@ -192,9 +204,14 @@
   <div class="player">
     <div class="player-head">
       <div><span class="counter"></span><h3 id="now-playing" aria-live="polite"></h3></div>
+      <select class="quality" aria-label="Video quality">
+        <option value="lite">Lite</option>
+        <option value="original">Original</option>
+      </select>
       <button class="close" aria-label="Close player" autofocus><svg><use href="#close"/></svg></button>
     </div>
     <video controls playsinline preload="none"></video>
+    <div class="scene-nav" role="group" aria-label="Fight chapters" hidden></div>
     <div class="player-foot">
       <button class="prev" aria-label="Previous video"><svg><use href="#next"/></svg></button>
       <span class="description"></span>
@@ -204,7 +221,6 @@
   </div>
 </dialog>
 <audio id="lofi" src="site/audio/ambient.mp3" loop preload="none"></audio>
-<script src="site/code/sources.js"></script>
 <script src="site/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 230">
+  <defs>
+    <linearGradient id="ink" x2=".2" y2="1">
+      <stop stop-color="#ff7041"/><stop offset=".45" stop-color="#cf2515"/><stop offset="1" stop-color="#68050a"/>
+    </linearGradient>
+    <g id="leaf">
+      <path fill="url(#ink)" d="M0 1Q-16 4-26 13l8-12-12 2 5-4-22-8 10-3-5-4 24 4-9-10 6 2-17-23 17 9-1-5 16 21-2-19 3 3L0-64l6 29 3-3-3 22 17-26-1 8 18-13-16 25 5-1-14 13 27-9-4 5 12 1-25 11 4 2-13-1 8 12Q12 3 0 1"/>
+      <path fill="#511112" opacity=".48" d="M0 0v-54l6 19-1 22 31-30-22 32 30-2L9-5l13 14Z"/>
+      <path fill="none" stroke="#ffbb72" stroke-width=".8" opacity=".52" d="M0 17Q-3-6 0-51M-29-34-1-2 31-37M-35-11-1-2 36-13"/>
+    </g>
+    <g id="fan">
+      <use href="#leaf" transform="rotate(131) translate(0 -14) scale(.68 .87)"/>
+      <use href="#leaf" transform="rotate(49) translate(0 -11) scale(.52 .69)"/>
+      <use href="#leaf" transform="rotate(178) translate(0 -12) scale(.52 .77)"/>
+      <use href="#leaf" transform="rotate(92) translate(0 -10) scale(.72 .82)"/>
+    </g>
+  </defs>
+  <path fill="#260e0b" stroke="#5c2113" d="M-9 11 87 42l42 4 66-18 54 1 97-27-92 31-56-1-57 18 81 15 69-1-68 4-85-10-60-5-35-9 38 67 52 35-60-31-43-75L-7 35Z"/>
+  <use href="#fan" transform="translate(16 38) scale(1.85)" opacity=".5"/>
+  <use href="#fan" transform="translate(89 48) rotate(-17) scale(1.09)" opacity=".82"/>
+  <use href="#fan" transform="translate(138 54) rotate(27) scale(.79)"/>
+  <use href="#fan" transform="translate(80 111) rotate(-12) scale(1.1)" opacity=".5"/>
+  <use href="#fan" transform="translate(123 140) rotate(6) scale(.65)"/>
+  <use href="#fan" transform="translate(200 29) rotate(7) scale(.59)" opacity=".76"/>
+  <use href="#fan" transform="translate(226 66) rotate(-14) scale(.65)"/>
+  <use href="#fan" transform="translate(287 65) rotate(-37) scale(.45)"/>
+  <use href="#fan" transform="translate(301 16) rotate(-8) scale(.57)" opacity=".63"/>
+  <use href="#fan" transform="translate(354 3) rotate(5) scale(.49)"/>
+</svg>
